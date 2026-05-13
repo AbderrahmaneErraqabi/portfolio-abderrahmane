@@ -42,14 +42,32 @@ export function MedBotCodeModal() {
           View Arduino Code
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-h-[88vh] max-w-5xl overflow-hidden p-0">
-        <DialogHeader className="border-b border-primary/20 px-6 py-4">
-          <DialogTitle>code_complet.ino</DialogTitle>
+
+      <DialogContent className="max-h-[92vh] max-w-[96vw] overflow-hidden p-0">
+        <DialogHeader className="flex items-center justify-between gap-4 border-b border-primary/20 px-6 py-4 bg-gradient-to-r from-primary/6 to-transparent">
+          <div>
+            <h3 className="text-lg font-semibold">code_complet.ino</h3>
+            <p className="mt-1 text-xs text-muted-foreground">MedBot — full Arduino sketch (click and drag to scroll)</p>
+          </div>
         </DialogHeader>
-        <div className="h-[70vh] overflow-auto bg-slate-950 p-6">
-          <pre className="text-xs leading-relaxed text-slate-100">
-            <code>{code}</code>
-          </pre>
+
+        <div className="h-[78vh] overflow-hidden bg-[var(--section-surface)]">
+          <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-4 gap-6 p-6">
+            <aside className="col-span-1 rounded-lg border border-primary/10 bg-primary/5 p-4">
+              <h4 className="text-sm font-semibold text-primary">File Info</h4>
+              <ul className="mt-3 text-sm text-muted-foreground space-y-2">
+                <li>Language: Arduino C++</li>
+                <li>Size: {code.length} chars</li>
+                <li>Contains: hardware control, timers, IO</li>
+              </ul>
+            </aside>
+
+            <div className="col-span-1 lg:col-span-3 overflow-auto rounded-lg bg-slate-950 p-6">
+              <pre className="text-xs leading-relaxed text-slate-100">
+                <code>{code}</code>
+              </pre>
+            </div>
+          </div>
         </div>
       </DialogContent>
     </Dialog>
