@@ -19,7 +19,7 @@ function TechnologyLabels({ items }: { items: string[] }) {
 
 function ProjectCard({ project, index }: { project: (typeof projects)[number]; index: number }) {
   return <article className={`project-card reveal-on-scroll accent-${project.accent} ${project.image ? "featured" : ""}`}>
-    <div className="project-visual">{project.image ? <Image src={project.image} alt="" width={1920} height={1080} priority /> : <ProjectGlyph slug={project.slug} />}</div>
+    <div className="project-visual">{project.image ? <Image src={project.image} alt="" width={1520} height={803} priority /> : <ProjectGlyph slug={project.slug} />}</div>
     <div className="project-card-body">
       <div className="project-meta"><span>{String(index + 1).padStart(2, "0")}</span><span>{project.status ?? project.date}</span></div>
       <h3>{project.title}</h3>
