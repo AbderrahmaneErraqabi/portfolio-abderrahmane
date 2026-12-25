@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
     })[character] ?? character)
 
     await transporter.sendMail({
-      from: `"${normalizedName}" <${process.env.CONTACT_EMAIL_USER}>`,
+      from: { name: normalizedName, address: process.env.CONTACT_EMAIL_USER },
       replyTo: normalizedEmail,
       to: targetEmail,
       subject: `Portfolio Contact Form — ${normalizedName}`,

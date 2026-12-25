@@ -1,262 +1,40 @@
-import Link from "next/link"
 import type { Metadata } from "next"
-import { ZoomableImageModal } from "./image-modal"
-
-const GITHUB_URL = "https://github.com/AbderrahmaneErraqabi/am-radio-receiver"
-const VIDEO_URL = "https://youtube.com/shorts/N03W0twUTz0"
-const VIDEO_EMBED_URL = "https://www.youtube.com/embed/N03W0twUTz0"
-
-const technicalValues = [
-  ["Target AM band", "540 kHz to 1600 kHz"],
-  ["Variable capacitance range", "14 pF to 200 pF (2x TRC210 in parallel)"],
-  ["Fixed capacitor", "10 pF"],
-  ["Maximum equivalent capacitance", "210 pF"],
-  ["Calculated inductance", "413.65 uH"],
-  ["Diode", "1N34A germanium"],
-  ["Amplifier", "LM386"],
-  ["Potentiometer", "10 kOhm"],
-  ["Supply", "9 V battery"],
-]
-
-const geometryValues = [
-  ["Frame shape", "Square"],
-  ["Frame side length", "26.5 cm"],
-  ["Wire gauge", "26 AWG"],
-  ["Number of turns", "18 turns"],
-]
-
-const architecture = [
-  "Loop antenna / copper coil receives the AM electromagnetic wave and acts as the tuning inductance.",
-  "LC resonant stage selects the desired station by maximizing response near the resonant frequency.",
-  "1N34A germanium diode demodulates the AM signal by envelope detection.",
-  "LM386 audio stage amplifies the recovered audio for low-impedance earphones.",
-]
-
-const principles = [
-  "Electromagnetic induction in the loop converts changing magnetic flux into an induced voltage.",
-  "The loop antenna behaves electrically as an inductor and is part of the resonant network.",
-  "LC resonance creates frequency selectivity around f0 = 1 / (2*pi*sqrt(L*C)).",
-  "AM audio information is encoded in the carrier envelope and recovered by diode rectification.",
-  "Audio amplification is necessary because detected RF envelopes are too weak to drive headphones directly.",
-]
-
-const buildNotes = [
-  "Built on breadboard for rapid iteration and easy debugging.",
-  "Coil wound manually on a 26.5 cm cardboard square frame.",
-  "Two variable capacitors wired in parallel to extend tuning range toward lower AM frequencies.",
-  "Careful lead routing and stable contacts used to limit parasitic effects.",
-]
-
-const testNotes = [
-  "Tuning is highly sensitive to small capacitance adjustments.",
-  "Loop orientation strongly influences reception quality.",
-  "Signal levels are low, so clean wiring and short RF paths are critical.",
-  "Amplifier polarity and grounding details affect noise and stability.",
-]
+import { Block, CaseStudy, Points, Spec, Steps, Video } from "@/components/project/case-study"
+import { Figure } from "@/components/project/viewer"
 
 export const metadata: Metadata = {
-  title: "AM Radio Receiver",
-  description:
-    "Design and construction of an AM radio receiver using an LC resonant circuit, 1N34A germanium diode, and LM386 audio amplifier.",
+  title: "AM Radio Receiver | Abderrahmane Er-Raqabi",
+  description: "Design and construction of an AM radio receiver using an LC resonant circuit, a 1N34A germanium diode, and an LM386 audio amplifier.",
 }
 
-export default function AMRadioReceiverProject() {
-  const sectionClass = "project-section mb-12 p-10"
-  const sectionTitleClass = "section-title"
-
-  return (
-    <main className="min-h-screen bg-[var(--page-gradient)] text-foreground selection:bg-primary/20">
-      <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
-        <section className="project-hero mb-16 flex flex-col gap-6 p-8 lg:p-10">
-          <p className="text-sm uppercase tracking-[0.35em] text-primary/70">Electromagnetics / Analog Electronics / RF</p>
-          <h1 className="mt-4 text-5xl font-bold text-[var(--electric-blue)] lg:text-6xl">
-            AM Radio Receiver
-          </h1>
-          <div className="mt-4 w-28">
-            <div className="accent-flow rounded-full" />
-          </div>
-          <p className="mt-4 max-w-4xl text-lg leading-relaxed text-muted-foreground">
-            Design and construction of a functional AM radio receiver using an LC resonant circuit, a 1N34A germanium
-            detector diode, and an LM386 audio amplifier. The system receives AM broadcast signals, tunes the desired
-            station, demodulates the envelope, and reproduces audible sound through standard low-impedance earphones.
-          </p>
-
-          <div className="mt-3 flex flex-wrap gap-3">
-            <Link href="/#projects" className="project-btn project-btn-soft">
-              ← Back to projects
-            </Link>
-            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="project-btn project-btn-neutral">
-              GitHub ↗
-            </a>
-            <a href={VIDEO_URL} target="_blank" rel="noopener noreferrer" className="project-btn project-btn-primary">
-              YouTube Demo ↗
-            </a>
-          </div>
-        </section>
-
-        <section className={sectionClass}>
-          <h2 className={sectionTitleClass}>Project Objective</h2>
-          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-            The engineering objective was to build a simple but reliable AM receiver that can receive ambient AM
-            broadcasts, tune across the standard AM band, recover transmitted audio, and deliver an audible output on
-            common low-impedance earphones. The implementation combines theoretical sizing and practical breadboard
-            prototyping.
-          </p>
-        </section>
-
-        <section className={sectionClass}>
-          <h2 className={sectionTitleClass}>Demo Video</h2>
-          <p className="mt-4 text-muted-foreground">
-            Embedded demonstration of the AM receiver in operation.
-          </p>
-          <div className="mt-6 overflow-hidden rounded-[28px] border border-primary/30 bg-black shadow-[0_18px_55px_-30px_rgba(94,177,255,0.9)]">
-            <div className="aspect-video">
-              <iframe
-                title="AM radio receiver demo video"
-                src={VIDEO_EMBED_URL}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="h-full w-full"
-              />
-            </div>
-          </div>
-        </section>
-
-        <section className={sectionClass}>
-          <h2 className={sectionTitleClass}>Functional Chain</h2>
-          <ol className="mt-5 space-y-3 text-muted-foreground">
-            {architecture.map((step, index) => (
-              <li key={step} className="rounded-2xl border border-primary/15 bg-primary/5 px-4 py-3 leading-relaxed">
-                <span className="font-semibold text-primary">{index + 1}. </span>
-                {step}
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="mb-16 grid gap-8 lg:grid-cols-2">
-          <article className="project-section p-10">
-            <h2 className={sectionTitleClass}>Physical Principles</h2>
-            <ul className="mt-4 list-disc space-y-2 pl-6 text-muted-foreground marker:text-primary">
-              {principles.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-          </article>
-
-          <article className="project-section p-10">
-            <h2 className={sectionTitleClass}>Design Logic</h2>
-            <ol className="mt-4 list-decimal space-y-2 pl-6 text-muted-foreground marker:text-primary">
-              <li>Define the target AM band coverage.</li>
-              <li>Measure realistic variable capacitor range from available components.</li>
-              <li>Compute required inductance to reach the low-frequency limit.</li>
-              <li>Design loop geometry and turns to match the target inductance.</li>
-              <li>Validate tuning behavior experimentally and iterate physically.</li>
-            </ol>
-          </article>
-        </section>
-
-        <section className={sectionClass}>
-          <h2 className={sectionTitleClass}>Real Circuit Prototype</h2>
-          <p className="mt-3 text-muted-foreground">Click to open the image in a zoomable viewer.</p>
-          <div className="mx-auto mt-6 max-w-2xl">
-            <ZoomableImageModal
-              src="/realcircuit.png"
-              alt="AM radio receiver real breadboard circuit"
-              title="AM Radio Receiver - Real Circuit"
-              caption="Breadboard implementation of the AM radio receiver"
-            />
-          </div>
-        </section>
-
-        <section className={sectionClass}>
-          <h2 className={sectionTitleClass}>Circuit Schematic</h2>
-          <p className="mt-3 text-muted-foreground">Click to open the schematic and zoom in for wiring details.</p>
-          <div className="mt-6">
-            <ZoomableImageModal
-              src="/circuitradio.png"
-              alt="AM radio receiver circuit schematic"
-              title="AM Radio Receiver - Circuit Schematic"
-              caption="Schematic of the LC tuning, demodulation, and amplification chain"
-            />
-          </div>
-        </section>
-
-        <section className="mb-16 grid gap-8 lg:grid-cols-2">
-          <article className="project-section p-10">
-            <h2 className={sectionTitleClass}>Electrical Values</h2>
-            <div className="mt-5 overflow-hidden rounded-2xl border border-primary/15">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-primary/10 text-primary">
-                  <tr>
-                    <th className="px-4 py-3 font-semibold">Parameter</th>
-                    <th className="px-4 py-3 font-semibold">Value</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {technicalValues.map(([name, value]) => (
-                    <tr key={name} className="border-t border-primary/10 odd:bg-primary/3 even:bg-transparent">
-                      <td className="px-4 py-3 text-foreground">{name}</td>
-                      <td className="px-4 py-3 text-muted-foreground">{value}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </article>
-
-          <article className="project-section p-10">
-            <h2 className={sectionTitleClass}>Coil Geometry</h2>
-            <div className="mt-5 overflow-hidden rounded-2xl border border-primary/15">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-primary/10 text-primary">
-                  <tr>
-                    <th className="px-4 py-3 font-semibold">Parameter</th>
-                    <th className="px-4 py-3 font-semibold">Value</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {geometryValues.map(([name, value]) => (
-                    <tr key={name} className="border-t border-primary/10 odd:bg-primary/3 even:bg-transparent">
-                      <td className="px-4 py-3 text-foreground">{name}</td>
-                      <td className="px-4 py-3 text-muted-foreground">{value}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </article>
-        </section>
-
-        <section className="mb-16 grid gap-8 lg:grid-cols-2">
-          <article className="project-section p-10">
-            <h2 className={sectionTitleClass}>Build Method</h2>
-            <ul className="mt-4 list-disc space-y-2 pl-6 text-muted-foreground marker:text-primary">
-              {buildNotes.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-          </article>
-
-          <article className="project-section p-10">
-            <h2 className={sectionTitleClass}>Testing and Tuning Notes</h2>
-            <ul className="mt-4 list-disc space-y-2 pl-6 text-muted-foreground marker:text-primary">
-              {testNotes.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-          </article>
-        </section>
-
-        <section className={sectionClass}>
-          <h2 className={sectionTitleClass}>What This Demonstrates</h2>
-          <p className="mt-4 leading-relaxed text-muted-foreground">
-            This project shows the complete chain from electromagnetic wave capture to audible output using foundational
-            circuit theory: induction, LC resonance, envelope detection, and analog audio amplification. It translates
-            textbook electromagnetics into a functional communication prototype built with accessible components.
-          </p>
-        </section>
-      </div>
-    </main>
-  )
+export default function Page() {
+  return <CaseStudy
+    slug="am-radio-receiver"
+    context="Electromagnetics / Analog electronics / RF"
+    lede="A working AM receiver built from first principles: a hand-wound loop antenna picks up the broadcast, an LC circuit selects the station, a germanium diode recovers the audio, and an LM386 drives the earphones."
+    links={[{ label: "Watch demo", href: "https://youtube.com/shorts/N03W0twUTz0" }]}
+    metrics={[["540–1600 kHz", "Target AM band"], ["413.65 µH", "Calculated inductance"], ["18 turns", "Hand-wound loop"], ["9 V", "Battery supply"]]}
+  >
+    <Block title="Demo"><Video src="https://www.youtube.com/embed/N03W0twUTz0" title="AM radio receiver demo" /></Block>
+    <Block title="Signal chain"><Steps items={[
+      ["Loop antenna", "Changing magnetic flux induces a voltage in the coil, which also serves as the tuning inductance."],
+      ["LC resonance", "The circuit responds most strongly near f₀ = 1 / (2π√(LC)), which selects the station."],
+      ["Envelope detector", "The 1N34A diode rectifies the signal and recovers the audio carried by its envelope."],
+      ["Audio amplifier", "The LM386 raises the weak detected signal enough to drive low-impedance earphones."],
+    ]} /></Block>
+    <Block title="Schematic"><Figure dark src="/projects/am-schematic.webp" alt="AM radio receiver circuit schematic" caption="LC tuning, demodulation, and amplification" width={1044} height={450} /></Block>
+    <Block title="Build"><div className="split"><Figure src="/projects/am-breadboard.webp" alt="AM radio receiver on a breadboard" caption="Breadboard prototype" width={515} height={721} /><Points items={[
+      "The coil is wound by hand on a 26.5 cm cardboard frame.",
+      "Two variable capacitors in parallel extend tuning toward the low end of the band.",
+      "Short RF paths and stable contacts limit parasitic effects.",
+    ]} /></div></Block>
+    <Block title="Values"><Spec head={["Parameter", "Value"]} rows={[
+      ["Variable capacitance", "14–200 pF (2 × TRC210 in parallel)"], ["Fixed capacitor", "10 pF"], ["Maximum equivalent capacitance", "210 pF"], ["Loop", "26.5 cm square, 18 turns, 26 AWG"], ["Detector diode", "1N34A germanium"], ["Amplifier", "LM386"], ["Potentiometer", "10 kΩ"],
+    ]} /></Block>
+    <Block title="What testing showed"><Points items={[
+      "Tuning is very sensitive to small changes in capacitance.",
+      "Loop orientation strongly affects reception.",
+      "Amplifier polarity and grounding affect noise and stability.",
+    ]} /></Block>
+  </CaseStudy>
 }

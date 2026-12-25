@@ -1,155 +1,33 @@
-import Link from "next/link"
 import type { Metadata } from "next"
-
-const DEMO_URL = "https://drive.google.com/file/d/1BvmcJRrGGzl15Fru2iU-1DnLWqhQrGwJ/preview"
-const GITHUB_URL = "https://github.com/AbderrahmaneErraqabi/RegulAi"
-const LIVE_URL = "https://regul-ai.vercel.app"
+import { Block, CaseStudy, Points, Spec, Steps, Video } from "@/components/project/case-study"
 
 export const metadata: Metadata = {
-  title: "RegulAI – PolyFinances Datathon 2025",
-  description:
-    "PolyFinances Datathon 2025 build that ingests regulations, enriches them with Yahoo Finance data, and translates the impact into portfolio-ready insights.",
+  title: "RegulAI — Portfolio Intelligence | Abderrahmane Er-Raqabi",
+  description: "A PolyFinances Datathon 2025 project that analyzes regulations, enriches them with market data, and turns them into portfolio insights.",
 }
 
-const highlights = [
-  "LLM summary + tone analysis with AWS Bedrock, combined with entity extraction via AWS Comprehend.",
-  "Market enrichment layer pulls tickers/sectors from Yahoo Finance and normalizes them for portfolio scoring.",
-  "Custom risk engine ranks sector/holding exposure and renders call-to-action insights in the React dashboard.",
-  "Demo dashboards plus AWS QuickSight snapshots used in PolyFinances Datathon judging session.",
-]
-
-const responsibilities = [
-  "Architected the end-to-end serverless workflow (API Gateway → Lambda → Bedrock/Comprehend).",
-  "Implemented the React/Vite front-end with animated insights, uploads, and QuickSight hand-off.",
-  "Developed the portfolio risk calculation layer (sector scoring + exposure deltas + hedging guidance).",
-  "Produced demo assets & recorded walkthrough once the Datathon AWS credits expired.",
-]
-
-export default function PersonalInvestingDashboardProject() {
-  return (
-    <main className="relative min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top,_rgba(63,140,255,0.15),transparent_55%),_var(--page-gradient)] text-foreground selection:bg-primary/20">
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-32 -right-16 h-96 w-96 rounded-full bg-[rgba(114,214,255,0.35)] blur-[140px] animate-pulse" />
-        <div className="absolute -bottom-24 -left-10 h-[28rem] w-[28rem] rounded-full bg-[rgba(63,140,255,0.25)] blur-[160px]" />
-        <div className="absolute inset-x-0 top-1/3 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
-      </div>
-      <div className="relative mx-auto max-w-5xl px-6 py-16 lg:px-8">
-        <div className="project-hero mb-12 flex flex-col gap-6 p-10">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <p className="text-xs uppercase tracking-[0.35em] text-primary/70">PolyFinances Datathon 2025</p>
-              <h1 className="mt-4 text-4xl font-semibold text-[var(--electric-blue)] lg:text-5xl">
-                RegulAI – Portfolio Intelligence
-              </h1>
-              <div className="mt-4 w-28">
-                <div className="accent-flow rounded-full" />
-              </div>
-              <p className="mt-3 text-lg text-muted-foreground">
-                Turns dense regulations into actionable portfolio guidance by orchestrating AWS Bedrock, Comprehend, and live Yahoo
-                Finance data inside a React/Vite experience.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/#projects"
-                className="project-btn project-btn-soft"
-              >
-                ← Back to projects
-              </Link>
-              <a
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-btn project-btn-neutral"
-              >
-                View GitHub ↗
-              </a>
-              <a
-                href={LIVE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-btn project-btn-primary"
-              >
-                Live Site ↗
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <section className="mb-12 grid gap-8 lg:grid-cols-[1.5fr_1fr]">
-          <article className="project-section mb-12 p-10">
-            <h2 className="text-2xl font-semibold text-[var(--electric-blue)]">Architecture at a Glance</h2>
-            <p className="mt-4 leading-relaxed text-muted-foreground">
-              Users upload or paste a regulation inside the React front-end. API Gateway proxied Lambdas clean the text, store a raw copy
-              in S3, then invoke Bedrock (summaries, tone, impact) and Comprehend (entity extraction). The resulting entities drive Yahoo
-              Finance lookups, which feed a portfolio engine that scores sector/asset exposure and recommendations. Insights render in the
-              dashboard and are mirrored to AWS QuickSight for BI.
-            </p>
-          </article>
-          <aside className="project-section mb-12 p-10">
-            <h3 className="text-xl font-semibold text-[var(--electric-blue)]">Stack</h3>
-            <ul className="mt-4 space-y-2 text-muted-foreground">
-              <li>React / Vite + Tailwind for the UI</li>
-              <li>AWS API Gateway & Lambda</li>
-              <li>AWS Bedrock (Claude) & AWS Comprehend</li>
-              <li>Yahoo Finance API enrichment</li>
-              <li>AWS QuickSight dashboards</li>
-            </ul>
-          </aside>
-        </section>
-
-        <section className="project-section mb-12 p-8">
-          <h2 className="text-2xl font-semibold text-[var(--electric-blue)]">Demo Walkthrough</h2>
-          <p className="mt-2 text-muted-foreground">
-            After PolyFinances Datathon 2025 we no longer have AWS Bedrock access, so this recording captures the full live workflow—
-            uploading regulations, running AI analysis, and reviewing portfolio guidance.
-          </p>
-          <div className="mt-6 overflow-hidden rounded-[32px] border border-primary/30 bg-black shadow-[0_18px_55px_-30px_rgba(94,177,255,0.9)]">
-            <div className="aspect-video">
-              <iframe
-                title="RegulAI demo video"
-                src={DEMO_URL}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="h-full w-full"
-              />
-            </div>
-          </div>
-          <div className="mt-4 flex flex-wrap justify-center gap-3 text-sm text-muted-foreground">
-            <span>Prefer an interactive run-through?</span>
-            <a
-              href={LIVE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1 font-semibold text-primary transition hover:border-primary/60 hover:bg-primary/20"
-            >
-              Visit regul-ai.vercel.app ↗
-            </a>
-          </div>
-        </section>
-
-        <section className="project-section mb-12 p-10">
-          <h2 className="text-2xl font-semibold text-[var(--electric-blue)]">Key Highlights</h2>
-          <ul className="mt-4 grid gap-4 text-muted-foreground md:grid-cols-2">
-            {highlights.map((item) => (
-              <li key={item} className="rounded-2xl border border-primary/15 bg-primary/5 p-4">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="project-section p-8">
-          <h2 className="text-2xl font-semibold text-[var(--electric-blue)]">My Contributions</h2>
-          <ul className="mt-4 space-y-4 text-muted-foreground">
-            {responsibilities.map((item) => (
-              <li key={item} className="rounded-2xl border border-primary/10 bg-primary/5 p-4">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-    </main>
-  )
+export default function Page() {
+  return <CaseStudy
+    slug="personal-investing-dashboard"
+    context="PolyFinances Datathon 2025"
+    title="RegulAI"
+    lede="A tool that turns dense regulations into portfolio guidance. It summarizes a document, identifies the companies and sectors it affects, and scores the exposure of a portfolio."
+    links={[{ label: "Live site", href: "https://regul-ai.vercel.app" }]}
+  >
+    <Block title="Demo"><p>Our access to AWS Bedrock ended with the datathon, so this recording shows the full workflow as it ran live.</p><Video src="https://drive.google.com/file/d/1BvmcJRrGGzl15Fru2iU-1DnLWqhQrGwJ/preview" title="RegulAI demo" /></Block>
+    <Block title="From regulation to insight"><Steps items={[
+      ["Upload", "The user uploads or pastes a regulation in the React interface."],
+      ["Analyze", "AWS Lambda cleans the text and stores it in S3. Bedrock summarizes it and Comprehend extracts the entities."],
+      ["Enrich", "The entities drive Yahoo Finance lookups for tickers and sectors."],
+      ["Score", "A risk engine ranks sector and holding exposure."],
+      ["Present", "Insights appear in the dashboard and in AWS QuickSight."],
+    ]} /></Block>
+    <Block title="My contributions"><Points items={[
+      "Designed the serverless workflow from API Gateway to Lambda, Bedrock, and Comprehend.",
+      "Built the React and Vite front end, including uploads and the insights view.",
+      "Developed the portfolio risk calculation: sector scoring, exposure changes, and hedging guidance.",
+      "Recorded the demo once the datathon's AWS credits expired.",
+    ]} /></Block>
+    <Block title="Stack"><Spec rows={[["Front end", "React, Vite, Tailwind CSS"], ["Serverless", "AWS API Gateway, Lambda, S3"], ["AI", "AWS Bedrock (Claude), AWS Comprehend"], ["Market data", "Yahoo Finance"], ["Reporting", "AWS QuickSight"]]} /></Block>
+  </CaseStudy>
 }

@@ -6,6 +6,8 @@ import type React from "react"
 import { CV_DOWNLOAD_NAME, CV_URL, PORTRAIT_URL, certifications, education, experience, projects, skillGroups, technologyColor } from "@/lib/portfolio-data"
 import { Logo } from "@/components/logo"
 import { CertificateViewer } from "@/components/certificate-viewer"
+import { ProjectGlyph } from "@/components/project/glyph"
+import { SignalTrace } from "@/components/signal-trace"
 
 function Section({ id, eyebrow, title, children }: { id: string; eyebrow: string; title: string; children: React.ReactNode }) {
   return <section id={id} className="site-section reveal-on-scroll"><div className="section-inner"><p className="eyebrow">{eyebrow}</p><h2>{title}</h2>{children}</div></section>
@@ -13,6 +15,19 @@ function Section({ id, eyebrow, title, children }: { id: string; eyebrow: string
 
 function TechnologyLabels({ items }: { items: string[] }) {
   return <div className="tag-row">{items.map((item) => <span className={`tech-label tech-${technologyColor(item)}`} key={item}>{item}</span>)}</div>
+}
+
+function ProjectCard({ project, index }: { project: (typeof projects)[number]; index: number }) {
+  return <article className={`project-card reveal-on-scroll accent-${project.accent} ${project.image ? "featured" : ""}`}>
+    <div className="project-visual">{project.image ? <Image src={project.image} alt="" width={1920} height={1080} priority /> : <ProjectGlyph slug={project.slug} />}</div>
+    <div className="project-card-body">
+      <div className="project-meta"><span>{String(index + 1).padStart(2, "0")}</span><span>{project.status ?? project.date}</span></div>
+      <h3>{project.title}</h3>
+      <p>{project.summary}</p>
+      <TechnologyLabels items={project.technologies} />
+      <a className="project-action" href={project.href} aria-label={`View project: ${project.title}`}>View project <span>↗</span></a>
+    </div>
+  </article>
 }
 
 function ExperienceEntry({ item }: { item: (typeof experience)[number] }) {
@@ -24,7 +39,7 @@ function ExperienceEntry({ item }: { item: (typeof experience)[number] }) {
       <h3>{item.role}</h3>
       <p>{item.description}</p>
       <TechnologyLabels items={item.technologies} />
-      {item.project && <a className="project-action" href={item.project}>Related project <span>↗</span></a>}
+      {item.project && <div className="action-row"><a className="project-action" href={item.project}>Related project <span>↗</span></a>{item.github && <a className="project-action" href={item.github} target="_blank" rel="noopener noreferrer">PCB on GitHub <span>↗</span></a>}</div>}
     </div>
   </article>
 }
@@ -148,8 +163,8 @@ export function PortfolioHome() {
   return <>{intro && <Intro onSkip={skipIntro} onStart={startIntro} />}
     <header className={`site-nav ${mode === "entering" || mode === "preparing" ? "nav-entering" : ""}`}><Logo /><nav>{["work", "experience", "skills", "about", "education", "certifications", "contact"].map((item) => <a key={item} href={`#${item}`}>{item}</a>)}<a className="nav-cv" href={CV_URL} download={CV_DOWNLOAD_NAME}>Download CV</a></nav></header>
     <main>
-      <section id="hero" className="hero"><div className={`hero-group ${mode}`} onAnimationEnd={handleHeroAnimationEnd}><p className="eyebrow">Electrical Engineering Student</p><h1 tabIndex={-1}>Abderrahmane<br className="mobile-break" /> Er-Raqabi</h1><p className="hero-title">Polytechnique Montréal · Embedded systems, electronics, and hardware-software integration</p></div><a className={`scroll-cue ${mode}`} href="#work">Scroll to explore ↓</a></section>
-      <Section id="work" eyebrow="01 / selected work" title="Selected projects"><div className="project-grid">{projects.map((project, index) => <article className={`project-card reveal-on-scroll ${index < 3 ? "featured" : ""}`} key={project.slug}><div className="project-meta"><span>{String(index + 1).padStart(2, "0")}</span><span>{project.status ?? project.date}</span></div><h3>{project.title}</h3><p>{project.summary}</p><TechnologyLabels items={project.technologies} /><a className="project-action" href={project.href}>View project <span>↗</span></a></article>)}</div></Section>
+      <section id="hero" className="hero"><SignalTrace /><div className={`hero-group ${mode}`} onAnimationEnd={handleHeroAnimationEnd}><p className="eyebrow">Electrical Engineering Student</p><h1 tabIndex={-1}>Abderrahmane<br className="mobile-break" /> Er-Raqabi</h1><p className="hero-title">Polytechnique Montréal · Embedded systems, electronics, and hardware-software integration</p></div><a className={`scroll-cue ${mode}`} href="#work">Scroll to explore ↓</a></section>
+      <Section id="work" eyebrow="01 / selected work" title="Selected projects"><div className="project-grid">{projects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} />)}</div></Section>
       <Section id="experience" eyebrow="02 / experience" title="Experience"><div className="experience-timeline">{experience.map((item) => <ExperienceEntry key={item.role} item={item} />)}</div></Section>
       <Section id="skills" eyebrow="03 / technical skills" title="Skills"><div className="skills-list">{skillGroups.map(([name, values]) => <div key={name}><h3>{name}</h3><TechnologyLabels items={values.split(" · ")} /></div>)}</div></Section>
       <Section id="about" eyebrow="04 / about" title="About"><div className="about-grid"><div className="portrait"><Image src={PORTRAIT_URL} alt="Portrait of Abderrahmane Er-Raqabi" fill sizes="(max-width: 700px) 100vw, 340px" /></div><div className="about-copy"><p>I&apos;m an electrical engineering student at Polytechnique Montréal. I like understanding a system all the way through: how a signal is acquired, how the electronics handle it, and how the software turns it into something useful.</p><p>My projects span embedded platforms, on-device computer vision, analog signal processing, and hardware prototypes. I&apos;m especially interested in the point where circuits and firmware meet, and in making the full system work together.</p><p>Alongside my studies, I contribute to the electronics and PCB work on Esteban&apos;s solar car and serve as VP External Relations at GDG Polytechnique Montréal.</p></div></div></Section>

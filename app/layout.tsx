@@ -15,11 +15,11 @@ export const metadata: Metadata = {
     "Portfolio of Abderrahmane Er-Raqabi, Electrical Engineering student at Polytechnique Montréal specializing in embedded systems, AI, and circuit design.",
   icons: {
     icon: [
-      { url: "/favicon-96.png", type: "image/png", sizes: "96x96" },
-      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon-96.png?v=2", type: "image/png", sizes: "96x96" },
+      { url: "/icon.svg?v=2", type: "image/svg+xml" },
     ],
-    shortcut: [{ url: "/favicon.ico", type: "image/x-icon" }],
-    apple: [{ url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
+    shortcut: [{ url: "/favicon.ico?v=2", type: "image/x-icon" }],
+    apple: [{ url: "/apple-touch-icon.png?v=2", type: "image/png", sizes: "180x180" }],
   },
 }
 
@@ -29,12 +29,12 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${bricolage.variable} ${GeistSans.variable} ${GeistMono.variable} font-sans`}>
+    <html lang="en" className={`dark ${bricolage.variable} ${GeistSans.variable} ${GeistMono.variable}`}>
+      <body className="font-sans">
         <WaterBackground />
         <ProjectShellHeader />
         {children}
-        <footer className="site-footer"><span>© {new Date().getFullYear()} Abderrahmane Er-Raqabi</span><a href="#hero">Back to top ↑</a></footer>
+        <footer className="site-footer"><span>© {new Date().getFullYear()} Abderrahmane Er-Raqabi</span><a href="#top">Back to top ↑</a></footer>
         <Analytics />
       </body>
     </html>
